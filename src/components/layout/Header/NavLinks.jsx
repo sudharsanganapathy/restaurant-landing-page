@@ -10,7 +10,7 @@ const links = [
 
 const NavLinks = () => {
   return (
-    <ul className="flex items-center gap-12">
+    <ul className="flex items-center gap-14">
       {links.map((link) => (
         <li key={link.name}>
           <NavLink
@@ -18,7 +18,7 @@ const NavLinks = () => {
             className={({ isActive }) =>
               `
               relative
-              text-[15px]
+              text-[16px]
               font-medium
               tracking-wide
               transition-all
@@ -31,15 +31,18 @@ const NavLinks = () => {
               }
 
               after:absolute
-              after:left-0
+              after:left-1/2
+              after:-translate-x-1/2
               after:-bottom-2
               after:h-[2px]
               after:w-0
               after:bg-[#D4AF37]
+              after:rounded-full
               after:transition-all
               after:duration-300
+
               hover:after:w-full
-            `
+              `
             }
           >
             {link.name}

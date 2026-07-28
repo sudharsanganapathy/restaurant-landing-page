@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-import Container from "../../common/Container";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import ReserveButton from "./ReserveButton";
+import ScrollProgress from "./ScrollProgress";
+import MobileMenu from "./MobileMenu";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -20,104 +21,76 @@ const Header = () => {
   }, []);
 
   return (
-    // <motion.header
-    //   initial={{ y: -80, opacity: 0 }}
-    //   animate={{ y: 0, opacity: 1 }}
-    //   transition={{ duration: 0.8 }}
-    //   className="fixed top-5 left-0 z-50 w-full"
-    // >
-    //   <Container>
-    //     <motion.div
-    //       animate={{
-    //         height: scrolled ? 72 : 88,
-    //       }}
-    //       transition={{ duration: 0.4 }}
-    //       className={`
-    //         relative
-    //         flex
-    //         items-center
-    //         justify-between
+    <>
+      <ScrollProgress />
 
-    //         rounded-[26px]
-    //         border
-    //         border-white/10
-
-    //         px-8
-    //         lg:px-10
-    //         xl:px-12
-
-    //         backdrop-blur-3xl
-    //         transition-all
-    //         duration-500
-
-    //         ${
-    //           scrolled
-    //             ? "bg-black/70 shadow-[0_20px_70px_rgba(0,0,0,.45)]"
-    //             : "bg-black/35"
-    //         }
-    //       `}
-    //     >
-    //       {/* Left */}
-    //       <Logo />
-
-    //       {/* Perfect Center */}
-    //       <div className="absolute left-1/2 -translate-x-1/2 hidden lg:block">
-    //         <NavLinks />
-    //       </div>
-
-    //       {/* Right */}
-    //       <ReserveButton />
-    //     </motion.div>
-    //   </Container>
-    // </motion.header>
-    <motion.header
-  className="fixed top-6 left-1/2 -translate-x-1/2 z-50"
->
-  <motion.div
-    className="
-      w-[1450px]
-      max-w-[92vw]
-
-      h-[88px]
-
-      rounded-[28px]
-
-      border border-white/10
-
-      bg-black/45
-
-      backdrop-blur-3xl
-
-      shadow-[0_20px_80px_rgba(0,0,0,.45)]
-
-      px-12
-
-      flex
-
-      items-center
-
-      justify-between
-    "
-  >
-
-      <Logo />
-
-      <div
+      <motion.header
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className="
-          absolute
-
-          left-1/2
-
-          -translate-x-1/2
+          fixed
+          top-5
+          inset-x-0
+          z-50
+          px-5
+          lg:px-8
         "
       >
-          <NavLinks />
-      </div>
+        <motion.div
+          animate={{
+            height: scrolled ? 72 : 86,
+          }}
+          transition={{
+            duration: 0.5,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className={`
+            relative
+            mx-auto
+            flex
+            w-full
+            items-center
+            justify-between
+            rounded-[28px]
+            border
+            border-[#D4AF37]/15
+            backdrop-blur-3xl
+            transition-all
+            duration-500
 
-      <ReserveButton />
+            ${
+              scrolled
+                ? "bg-[#0D0D0D]/90 shadow-[0_30px_80px_rgba(0,0,0,.55)]"
+                : "bg-[#0D0D0D]/80 shadow-[0_20px_60px_rgba(0,0,0,.45)]"
+            }
+          `}
+        >
+          {/* Left */}
+          <div className="flex w-[280px] items-center pl-8">
+            <Logo />
+          </div>
 
-  </motion.div>
-</motion.header>
+          {/* Center */}
+          <div className="absolute left-1/2 -translate-x-1/2 hidden lg:block">
+            <NavLinks />
+          </div>
+
+          {/* Right */}
+          <div className="hidden w-[280px] justify-end pr-8 lg:flex">
+            <ReserveButton />
+          </div>
+
+          {/* Mobile */}
+          <div className="flex lg:hidden items-center pr-6">
+            <MobileMenu />
+          </div>
+        </motion.div>
+      </motion.header>
+    </>
   );
 };
 

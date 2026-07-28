@@ -1,6 +1,7 @@
+// Container.jsx
 const Container = ({ children }) => {
   return (
-    <div className="mx-auto w-[94%] max-w-[1600px]">
+    <div className="mx-auto w-[96%] max-w-[1800px]">
       {children}
     </div>
   );

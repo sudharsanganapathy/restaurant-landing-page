@@ -1,42 +1,78 @@
-import { HiArrowRight } from "react-icons/hi";
+import { FiArrowRight } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 const ReserveButton = () => {
   return (
-    <button
+    <motion.button
+      whileHover={{
+        y: -3,
+        scale: 1.03,
+      }}
+      whileTap={{
+        scale: 0.96,
+      }}
+      transition={{
+        type: "spring",
+        stiffness: 350,
+        damping: 18,
+      }}
       className="
         group
-        flex
-        items-center
-        gap-2
-
+        relative
+        overflow-hidden
         rounded-full
 
-        bg-[#D4AF37]
+        bg-gradient-to-r
+        from-[#C89B2C]
+        via-[#D4AF37]
+        to-[#F4D160]
 
         px-7
         py-3
 
-        text-sm
         font-semibold
+        tracking-wide
         text-black
 
+        shadow-[0_10px_35px_rgba(212,175,55,.35)]
+        hover:shadow-[0_20px_60px_rgba(212,175,55,.55)]
         transition-all
-        duration-300
-
-        hover:-translate-y-1
-        hover:shadow-[0_15px_40px_rgba(212,175,55,.45)]
+        duration-500
       "
     >
-      Reserve Table
-
-      <HiArrowRight
+      {/* Shine */}
+      <span
         className="
-          transition-all
-          duration-300
-          group-hover:translate-x-1
+          absolute
+          inset-0
+          -translate-x-[150%]
+          skew-x-12
+          bg-gradient-to-r
+          from-transparent
+          via-white/40
+          to-transparent
+          transition-transform
+          duration-1000
+          group-hover:translate-x-[180%]
         "
       />
-    </button>
+
+      {/* Content */}
+      <span className="relative z-10 flex items-center gap-2">
+        Reserve Table
+
+        <motion.span
+          animate={{ x: [0, 3, 0] }}
+          transition={{
+            duration: 1.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <FiArrowRight size={18} />
+        </motion.span>
+      </span>
+    </motion.button>
   );
 };
 
