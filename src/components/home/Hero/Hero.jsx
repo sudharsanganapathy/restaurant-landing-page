@@ -8,22 +8,26 @@ const Hero = () => {
     <section
       className="
         relative
-        min-h-screen
         overflow-hidden
-        bg-[#0D0D0D]
+        bg-[#0B0B0B]
       "
     >
-      {/* Ambient Background */}
+      {/* Ambient Glow */}
+
       <div className="absolute inset-0 overflow-hidden">
+
         <div
           className="
             absolute
-            left-[-180px]
+            -left-32
             top-24
+
             h-[420px]
             w-[420px]
+
             rounded-full
             bg-[#D4AF37]/10
+
             blur-[150px]
           "
         />
@@ -31,33 +35,50 @@ const Hero = () => {
         <div
           className="
             absolute
-            right-[-120px]
-            bottom-[-120px]
-            h-[450px]
-            w-[450px]
+            -right-24
+            bottom-0
+
+            h-[500px]
+            w-[500px]
+
             rounded-full
             bg-[#8B1E1E]/20
+
             blur-[180px]
           "
         />
+
       </div>
 
       <Container
         className="
           relative
+          z-10
+
           grid
-          min-h-screen
-          items-center
-          gap-20
+          grid-cols-1
           lg:grid-cols-2
+
+          items-center
+
+          gap-20
+          lg:gap-24
+
+          min-h-screen
+
+          pt-40
+          pb-20
         "
       >
+
         <HeroContent />
 
         <HeroImage />
+
       </Container>
 
       <ScrollIndicator />
+
     </section>
   );
 };

@@ -1,266 +1,204 @@
 import { motion } from "framer-motion";
-import { FaStar } from "react-icons/fa";
-import HeroButtons from "./HeroButtons";
 
-const heading = [
-  "Taste the Legacy",
-  "of Pushpavalli",
-  "Kitchen",
-];
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.18,
+    },
+  },
+};
 
-const stats = [
-  {
-    value: "25+",
-    label: "Years of Legacy",
+const item = {
+  hidden: {
+    opacity: 0,
+    y: 40,
   },
-  {
-    value: "120+",
-    label: "Signature Dishes",
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
-  {
-    value: "10K+",
-    label: "Happy Guests",
-  },
-];
-
-const ease = [0.22, 1, 0.36, 1];
+};
 
 const HeroContent = () => {
   return (
-    <div
-    className="
-        relative
-        left-10
-        lg:left-10
-        z-20
-        w-full
-        max-w-[560px]
-    "
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="show"
+      className="
+         w-full
+    max-w-[560px]
+
+    mx-auto
+    lg:mx-0
+
+    px-4
+    sm:px-6
+    lg:px-0
+      "
     >
       {/* Premium Badge */}
 
-      <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.7,
-          ease,
-        }}
-        className="
-          inline-flex
-          items-center
-          gap-3
-          rounded-full
-          border
-          border-[#D4AF37]/20
-          bg-[#D4AF37]/10
-          px-5
-          py-2.5
-          backdrop-blur-xl
-        "
-      >
-        <FaStar
-          className="text-[#D4AF37]"
-          size={14}
-        />
-
-        <span
+      <motion.div variants={item}>
+        <div
           className="
-            text-[11px]
-            font-semibold
-            uppercase
-            tracking-[0.28em]
-            text-[#D4AF37]
+            inline-flex
+            items-center
+            rounded-full
+            border
+            border-[#D4AF37]/20
+            bg-[#D4AF37]/10
+            backdrop-blur-xl
+
+            px-5
+            py-2.5
           "
         >
-          Authentic South Indian Cuisine
-        </span>
+          <span
+            className="
+              text-[10px]
+              sm:text-xs
+
+              uppercase
+              tracking-[0.35em]
+
+              font-semibold
+              text-[#D4AF37]
+            "
+          >
+            ★ Authentic South Indian Cuisine
+          </span>
+        </div>
       </motion.div>
 
       {/* Heading */}
 
-      <div className="mt-8 space-y-2">
+      <div className="mt-8 max-w-[560px]">
 
-        {heading.map((line, index) => (
+        <motion.h1
+          variants={item}
+          className="
+            font-black
+            leading-[0.95]
+            tracking-[-0.04em]
 
-          <motion.h1
-            key={line}
-            initial={{
-              opacity: 0,
-              y: 45,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              delay: 0.45 + index * 0.25,
-              duration: 0.8,
-              ease,
-            }}
-            className={`
-              font-black
-              leading-none
-              tracking-tight
+            text-[40px]
+            sm:text-[50px]
+            md:text-[58px]
+            lg:text-[68px]
+            xl:text-[76px]
 
-              text-5xl
-              md:text-6xl
-              lg:text-7xl
+            text-white
+          "
+        >
+          Taste the
+        </motion.h1>
 
-              ${
-                index === 1
-                  ? "text-[#D4AF37]"
-                  : "text-white"
-              }
-            `}
-          >
-            {line}
-          </motion.h1>
+        <motion.h1
+          variants={item}
+          className="
+            font-black
+            leading-[0.95]
+            tracking-[-0.04em]
 
-        ))}
+            text-[48px]
+            sm:text-[58px]
+            md:text-[68px]
+            lg:text-[74px]
+            xl:text-[82px]
+
+            text-white
+          "
+        >
+          Legacy of
+        </motion.h1>
+
+        <motion.h1
+          variants={item}
+          className="
+            font-black
+            leading-[0.95]
+            tracking-[-0.04em]
+
+            text-[48px]
+            sm:text-[58px]
+            md:text-[68px]
+            lg:text-[74px]
+            xl:text-[82px]
+
+            text-[#D4AF37]
+          "
+        >
+          Pushpavalli
+        </motion.h1>
+
+        <motion.h1
+          variants={item}
+          className="
+            font-black
+            leading-[0.95]
+            tracking-[-0.04em]
+
+            text-[48px]
+            sm:text-[58px]
+            md:text-[68px]
+            lg:text-[74px]
+            xl:text-[82px]
+
+            text-white
+          "
+        >
+          Kitchen
+        </motion.h1>
 
       </div>
-
+<br />
+<hr />
+<hr />
+<hr />
+<br />
       {/* Description */}
 
-      <motion.p
-        initial={{
-          opacity: 0,
-          y: 30,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          delay: 1.3,
-          duration: 0.8,
-          ease,
-        }}
-        className="
-          mt-8
-          max-w-[520px]
-          text-lg
-          leading-9
-          text-gray-300
-        "
-      >
-        Every meal is crafted from treasured family recipes,
-        handpicked ingredients, and authentic South Indian
-        flavors that have delighted generations with warmth,
-        tradition, and unforgettable taste.
-      </motion.p>
+<motion.p
+  variants={item}
+  className="
+    mt-8
+max-w-[520px]
 
-      {/* Rating */}
+text-[15px]
+sm:text-base
+md:text-lg
 
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          delay: 1.6,
-          duration: 0.7,
-          ease,
-        }}
-        className="
-          mt-8
-          flex
-          items-center
-          gap-3
-        "
-      >
-        <div className="flex gap-1">
-          {[...Array(5)].map((_, index) => (
-            <FaStar
-              key={index}
-              size={14}
-              className="text-[#D4AF37]"
-            />
-          ))}
-        </div>
+leading-7
+sm:leading-8
 
-        <p className="text-sm text-gray-400">
-          Rated <span className="font-semibold text-white">4.9/5</span> by
-          thousands of happy guests
-        </p>
-      </motion.div>
-
-      {/* Buttons */}
-
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 30,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          delay: 1.9,
-          duration: 0.8,
-          ease,
-        }}
-        className="mt-10"
-      >
-        <HeroButtons />
-      </motion.div>
-
-      {/* Stats */}
-
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 30,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          delay: 2.2,
-          duration: 0.8,
-          ease,
-        }}
-        className="
-          mt-14
-          flex
-          flex-wrap
-          gap-10
-        "
-      >
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <h3
-              className="
-                text-3xl
-                font-bold
-                text-[#D4AF37]
-              "
-            >
-              {stat.value}
-            </h3>
-
-            <p
-              className="
-                mt-2
-                text-xs
-                uppercase
-                tracking-[0.25em]
-                text-gray-500
-              "
-            >
-              {stat.label}
-            </p>
-          </div>
-        ))}
-      </motion.div>
-    </div>
+text-gray-300
+  "
+>
+  Every meal at{" "}
+  <span className="text-[#D4AF37] font-semibold">
+    Pushpavalli Kitchen
+  </span>{" "}
+  is crafted from{" "}
+  <span className="text-[#D4AF37] font-semibold">
+    treasured family recipes
+  </span>
+  , celebrating the{" "}
+  <span className="text-[#D4AF37] font-semibold">
+    authentic flavors of South India
+  </span>{" "}
+  with warm hospitality and an{" "}
+  <span className="text-[#D4AF37] font-semibold">
+    unforgettable dining experience
+  </span>
+  .
+</motion.p>
+    </motion.div>
   );
 };
 
