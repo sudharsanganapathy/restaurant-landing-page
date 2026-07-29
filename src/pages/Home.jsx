@@ -1,8 +1,10 @@
+import Hero from "../components/home/Hero/Hero";
+
 const Home = () => {
   return (
-    <section>
-      Home Page
-    </section>
+    <>
+      <Hero />
+    </>
   );
 };
 
